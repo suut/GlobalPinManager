@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SSS" default="dist" basedir=".">
+
+    <get src="https://github.com/martinpaljak/ant-javacard/releases/latest/download/ant-javacard.jar" dest="." skipexisting="true"/>
+    <taskdef name="javacard" classname="pro.javacard.ant.JavaCard" classpath="ant-javacard.jar"/>
+
+    <description>Build the project</description>
+    <target name="dist" description="generate the distribution">
+        <tstamp/>
+        <javacard jckit="ext/sdks/jc310r20210706_kit">
+            <cap targetsdk="3.0.5" aid="ff:43:56:4d:20:4d:61:6e:61:67:65:72" output="GlobalPinManager.cap" sources="src" version="1.0" ints="true">
+                <applet class="org.suut.javacard.pki.cvm.GlobalPinManager" aid="ff:43:56:4d:20:4d:61:6e:61:67:65:72:01"/>
+                <import jar="ext/gpapi/1.6/gpapi-globalplatform.jar" />
+                <import jar="ext/gpapi-scp/gpapi-scp.jar" exps="ext/gpapi-scp" />
+            </cap>
+        </javacard>
+    </target>
+    <target name="clean" description="clean up">
+        <delete file="GlobalPinManager.cap"/>
+    </target>
+</project>
